@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện ảnh tương tác</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item:focus-within {
+            outline: 3px solid #4CAF50;
+            border-radius: 10px;
+        }
+
+        img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        img:focus {
+            outline: 3px solid #2196F3;
+        }
+
+        .image-title {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .image-description {
+            text-align: center;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Thư viện ảnh tương tác</h1>
+    
+    <div class="gallery" id="gallery">
+        <!-- Các hình ảnh sẽ được thêm vào đây bằng JavaScript -->
+    </div>
+
+    <script>
+        // Mảng chứa thông tin 6 hình ảnh
+        const images = [
+            {
+                src: "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg",
+                alt: "Phong cảnh núi non hùng vĩ với tuyết phủ trắng",
+                title: "Núi tuyết hùng vĩ",
+                description: "Cảnh quan núi non với tuyết trắng bao phủ"
+            },
+            {
+                src: "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg",
+                alt: "Bãi biển nhiệt đới với nước biển trong xanh và cát trắng",
+                title: "Biển xanh cát trắng",
+                description: "Bãi biển đẹp với làn nước trong vắt"
+            },
+            {
+                src: "https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg",
+                alt: "Rừng cây xanh mướt vào mùa hè",
+                title: "Rừng xanh bát ngát",
+                description: "Khu rừng nhiệt đới với cây cối xanh tươi"
+            },
+            {
+                src: "https://images.pexels.com/photos/162031/dubai-tower-arab-khalifa-162031.jpeg",
+                alt: "Thành phố hiện đại với nhiều tòa nhà cao tầng",
+                title: "Đô thị sầm uất",
+                description: "Khung cảnh thành phố hiện đại về đêm"
+            },
+            {
+                src: "https://images.pexels.com/photos/189349/pexels-photo-189349.jpeg",
+                alt: "Sa mạc rộng lớn với những cồn cát vàng",
+                title: "Sa mạc mênh mông",
+                description: "Cảnh quan sa mạc với cồn cát trải dài"
+            },
+            {
+                src: "https://images.pexels.com/photos/1619299/pexels-photo-1619299.jpeg",
+                alt: "Hoa anh đào nở rộ vào mùa xuân",
+                title: "Mùa xuân rực rỡ",
+                description: "Hoa anh đào nở rộ trong nắng xuân"
+            }
+        ];
+
+        // Hàm xử lý khi chuột di chuyển vào ảnh
+        function handleMouseOver(event) {
+            const img = event.target;
+            img.style.opacity = "0.8";
+            img.style.transform = "scale(1.1)";
+            img.style.transition = "all 0.3s ease";
+            console.log(`Mouse over: ${img.alt}`);
+        }
+
+        // Hàm xử lý khi chuột rời khỏi ảnh
+        function handleMouseLeave(event) {
+            const img = event.target;
+            img.style.opacity = "1";
+            img.style.transform = "scale(1)";
+            console.log(`Mouse left: ${img.alt}`);
+        }
+
+        // Hàm xử lý khi ảnh được focus
+        function handleFocus(event) {
+            const img = event.target;
+            img.style.border = "3px solid #4CAF50";
+            img.style.transform = "scale(1.05)";
+            console.log(`Focus on: ${img.alt}`);
+        }
+
+        // Hàm xử lý khi mất focus
+        function handleBlur(event) {
+            const img = event.target;
+            img.style.border = "none";
+            img.style.transform = "scale(1)";
+            console.log(`Blur from: ${img.alt}`);
+        }
+
+        // Hàm thêm thuộc tính tabindex cho tất cả ảnh
+        function addTabFocus() {
+            const allImages = document.querySelectorAll('img');
+            
+            // Vòng lặp for để thêm tabindex
+            for (let i = 0; i < allImages.length; i++) {
+                allImages[i].setAttribute('tabindex', '0');
+                console.log(`Added tabindex to image ${i + 1}: ${allImages[i].alt}`);
+            }
+            
+            console.log('Đã thêm tabindex cho tất cả', allImages.length, 'hình ảnh');
+        }
+
+        // Hàm khởi tạo khi trang web load
+        function initializeGallery() {
+            const gallery = document.getElementById('gallery');
+            
+            // Tạo các phần tử ảnh từ mảng images
+            images.forEach((imageData, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                
+                const img = document.createElement('img');
+                img.src = imageData.src;
+                img.alt = imageData.alt;
+                
+                // Thêm các event listeners
+                img.addEventListener('mouseover', handleMouseOver);
+                img.addEventListener('mouseleave', handleMouseLeave);
+                img.addEventListener('focus', handleFocus);
+                img.addEventListener('blur', handleBlur);
+                
+                const title = document.createElement('div');
+                title.className = 'image-title';
+                title.textContent = imageData.title;
+                
+                const description = document.createElement('div');
+                description.className = 'image-description';
+                description.textContent = imageData.description;
+                
+                galleryItem.appendChild(img);
+                galleryItem.appendChild(title);
+                galleryItem.appendChild(description);
+                gallery.appendChild(galleryItem);
+            });
+            
+            // Thêm tabindex cho tất cả ảnh
+            addTabFocus();
+            
+            console.log('Gallery initialized successfully with', images.length, 'images');
+        }
+
+        // Thêm event listener cho sự kiện onload
+        window.addEventListener('load', initializeGallery);
+        
+        // Kiểm tra console để xem các sự kiện
+        console.log('Script loaded successfully');
+    </script>
+
+    <!-- Phần hướng dẫn sử dụng -->
+    <div style="margin-top: 30px; padding: 20px; background-color: #e8f5e8; border-radius: 8px;">
+        <h3>📝 Hướng dẫn kiểm tra:</h3>
+        <ul style="list-style-type: none; padding: 0;">
+            <li>✅ Di chuyển chuột qua ảnh - hiệu ứng opacity và scale</li>
+            <li>✅ Nhấn Tab để di chuyển focus giữa các ảnh</li>
+            <li>✅ Mở Console (F12) để xem các thông báo sự kiện</li>
+            <li>✅ Mỗi ảnh đều có văn bản thay thế (alt text)</li>
+            <li>✅ Tất cả ảnh đều có tabindex để truy cập bằng bàn phím</li>
+        </ul>
+        
+        <h3>🔍 Kiểm tra xác thực:</h3>
+        <p>Để xác thực trang web, sử dụng các công cụ sau:</p>
+        <ul>
+            <li>🌐 W3C Validator: <a href="https://validator.w3.org/" target="_blank">https://validator.w3.org/</a></li>
+            <li>🌐 WAVE Web Accessibility: <a href="https://wave.webaim.org/" target="_blank">https://wave.webaim.org/</a></li>
+            <li>🌐 AxE DevTools: Cài đặt tiện ích mở rộng Axe Accessibility cho trình duyệt</li>
+        </ul>
+    </div>
+</body>
+</html>
